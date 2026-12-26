@@ -13,6 +13,8 @@ export declare function Widget(options: WidgetOptions): void;
 export interface VideoConfig {
     videoId: string;
     title: string;
+    /** One or more nonblank categories for discovery by the host. */
+    metadata?: {categories: string[]};
     /** Root-relative poster path on the host. */
     poster?: string;
     /** Width:height. Defaults to 16:9. */

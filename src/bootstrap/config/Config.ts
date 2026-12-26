@@ -11,7 +11,11 @@ export function readPreviewConfig(rawContract: unknown): WidgetConfig {
     return Object.freeze(parseConfig(rawContract));
 }
 
-export const previewConfig = readPreviewConfig({videoId: "M7lc1UVf-VE", title: "YouTube player demo"});
+export const previewConfig = readPreviewConfig({
+    videoId: "M7lc1UVf-VE",
+    title: "YouTube player demo",
+    metadata: {categories: ["tutorials", "demos"]}
+});
 
 // Preserve valid translations for the fallback without accepting a malformed contract.
 export function configForDisplay(raw: unknown, resolve: () => WidgetConfig) {

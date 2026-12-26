@@ -23,3 +23,18 @@ test("Server previews discard remote poster URLs and localize invalid contracts"
     assert.match(html, /Vidéo indisponible/);
     assert.doesNotMatch(html, /<button|<iframe/);
 });
+
+test("Metadata preserves one or more category names for discovery", () => {
+    const clip = {videoId: previewConfig.videoId, title: "Clip"};
+    for (const resolve of [readPreviewConfig, readWidgetConfig]) {
+        assert.equal(resolve(clip).metadata, undefined);
+        for (const categories of [["Travel"], ["Travel", "Coastal walks"]]) {
+            const metadata = {categories: categories.map(name => ` ${name} `)};
+            assert.deepEqual(resolve({...clip, metadata}).metadata, {categories});
+            assert.equal(renderHtml({...clip, metadata}), renderHtml(clip));
+        }
+        for (const categories of [undefined, [], [" "], ["Travel", 42], "Travel"]) {
+            assert.throws(() => resolve({...clip, metadata: {categories}}));
+        }
+    }
+});

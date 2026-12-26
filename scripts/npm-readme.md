@@ -16,6 +16,20 @@ export function Clip({ clip = previewConfig, mediaAllowed }: {
 
 Supply an 11-character YouTube `videoId` and a nonempty `title`. Changing the ID removes the player and requires a new activation. Optional `aspectRatio` uses positive integer width and height, such as `4:3`, and defaults to `16:9`. For `poster`, use a root-relative path such as `/assets/clip.jpg` served locally without redirects. Remote URLs show the placeholder. Pass a `translations` dictionary keyed by source text such as `Play video` or `Video unavailable`.
 
+## Categories
+
+Optionally add `metadata.categories` so a future listing can group videos from their configuration. Supply one or more nonblank strings. The widget trims surrounding whitespace and keeps the original order and capitalization. Categories stay in the configuration and are never displayed or sent to YouTube.
+
+```json
+{
+  "videoId": "M7lc1UVf-VE",
+  "title": "YouTube player demo",
+  "metadata": {
+    "categories": ["tutorials", "demos"]
+  }
+}
+```
+
 ## Host consent
 
 Omit `playbackAllowed` only if no additional consent is required. Otherwise start with `false` on both server and client. Pass the host's current media permission on each render. Withdrawal removes the iframe. Granting permission enables the button and never starts playback by itself.
