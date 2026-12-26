@@ -12,6 +12,9 @@ const localPoster = z.string().transform(path =>
 export const WidgetConfigSchema = TranslationSchema.extend({
     videoId: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
     title: z.string().trim().min(1),
+    metadata: z.strictObject({
+        categories: z.array(z.string().trim().min(1)).min(1)
+    }).optional(),
     poster: localPoster.optional(),
     aspectRatio: z.string().regex(/^[1-9]\d{0,4}:[1-9]\d{0,4}$/).default("16:9"),
     playbackAllowed: z.boolean().optional()

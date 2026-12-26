@@ -10,6 +10,7 @@
     "VID-005 Keyboard users can focus the video play button and activate it with Enter or Space.",
     "VID-006 The video respects host consent and removes the player when permission is withdrawn.",
     "VID-007 Changing the video identifier removes the previous player and shows a fresh preview.",
-    "VID-008 Invalid video configuration displays an unavailable message without loading a player."
+    "VID-008 Invalid video configuration displays an unavailable message without loading a player.",
+    "VID-009 Hosts can assign one or more categories to video metadata without changing playback or displaying the categories."
   ]
 }

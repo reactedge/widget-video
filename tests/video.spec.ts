@@ -177,3 +177,13 @@ test("VID-008 Invalid video configuration displays an unavailable message withou
         });
     }
 });
+
+test("VID-009 Hosts can assign one or more categories to video metadata without changing playback or displaying the categories.", async ({page}) => {
+    for (const categories of [["Travel"], ["Travel", "Coastal walks"]]) {
+        await mount(page, {...sample, metadata: {categories}});
+        await expect(button).toHaveAccessibleName(`Play video: ${sample.title}`);
+        await expect(widget).not.toContainText(/Travel|Coastal walks/);
+        await button.click();
+        await expect(player).toHaveAttribute("src", `${embed}${sample.videoId}?autoplay=1&controls=1`);
+    }
+});
