@@ -1,0 +1,16 @@
+.video-player,
+.video-preview,
+.video-unavailable {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    border: none;
+    padding: 0;
+    background: #101725;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}

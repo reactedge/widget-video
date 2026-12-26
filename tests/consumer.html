@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<body>
+<video-widget></video-widget>
+<script type="module">
+    import {createElement} from "react";
+    import {createRoot} from "react-dom/client";
+    import {Video, Widget} from "../api/package.ts";
+    import "../src/styles/widget.css";
+
+    const container = document.querySelector("video-widget");
+    let root;
+    window.renderVideo = contract => {
+        root ??= createRoot(container);
+        root.render(createElement(Video, contract));
+    };
+    window.hydrateVideo = contract => Widget({container, contract, bootstrap: {}, hydrate: true});
+</script>
+</body>
+</html>

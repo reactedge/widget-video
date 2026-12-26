@@ -1,0 +1,15 @@
+{
+  "id": "video",
+  "widget": "video",
+  "description": "Visitors can play one YouTube video on demand when the host permits playback.",
+  "useCases": [
+    "VID-001 Visitors see a poster or placeholder and can play the configured YouTube video with standard controls and fullscreen support.",
+    "VID-002 The video makes no YouTube requests and creates no player until the visitor activates playback.",
+    "VID-003 The video reserves its configured aspect ratio across viewport sizes before and during playback.",
+    "VID-004 The server renders the video preview and hydration makes it interactive without replacing the preview.",
+    "VID-005 Keyboard users can focus the video play button and activate it with Enter or Space.",
+    "VID-006 The video respects host consent and removes the player when permission is withdrawn.",
+    "VID-007 Changing the video identifier removes the previous player and shows a fresh preview.",
+    "VID-008 Invalid video configuration displays an unavailable message without loading a player."
+  ]
+}
